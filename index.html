@@ -11,8 +11,8 @@
 
   body {
     font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background: #0f1a2e;
-    color: #1a1a1a;
+    background: #2E3532;
+    color: #BCB8B1;
     font-size: 18px;
     line-height: 1.6;
     min-height: 100vh;
@@ -23,36 +23,45 @@
     position: sticky;
     top: 0;
     z-index: 100;
-    background: #FECC02;
+    background: #BCB8B1;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 24px 48px;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.25);
+    justify-content: center;
+    gap: 0;
+    padding: 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
   }
   .navbar .logo {
+    position: absolute;
+    left: 48px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
     font-size: 28px;
     font-weight: 800;
     color: #0f1a2e;
     letter-spacing: -0.5px;
   }
+  .navbar .logo svg { flex-shrink: 0; }
   .nav-links {
     display: flex;
-    gap: 48px;
     list-style: none;
+    margin: 0;
+    padding: 0;
   }
   .nav-links a {
-    text-decoration: none;
+    display: block;
+    padding: 24px 48px;
     color: #0f1a2e;
-    font-weight: 700;
-    font-size: 20px;
-    transition: color 1.5s ease, background 1.5s ease;
-    padding: 8px 18px;
-    border-radius: 6px;
+    text-decoration: none;
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    transition: all 1.5s ease;
   }
   .nav-links a:hover {
-    color: #FECC02;
-    background: #0f1a2e;
+    background-color: #2E3532;
+    color: #BCB8B1;
   }
 
   /* ---------- HERO ---------- */
@@ -83,10 +92,10 @@
   .section-title {
     font-size: 36px;
     font-weight: 800;
-    color: #FECC02;
+    color: #BCB8B1;
     margin-bottom: 28px;
     padding-bottom: 8px;
-    border-bottom: 3px solid #FECC02;
+    border-bottom: 3px solid #BCB8B1;
     display: inline-block;
   }
 
@@ -172,12 +181,63 @@
 
   /* ---------- FOOTER ---------- */
   .footer {
-    text-align: center;
-    padding: 40px 20px;
-    color: #667;
+    background: #BCB8B1;
+    color: #2E3532;
+    padding: 60px 48px 30px;
+    margin-top: 60px;
+    border-top: 4px solid #2E3532;
+  }
+  .footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 48px;
+    justify-content: space-between;
+  }
+  .footer-col { flex: 1; min-width: 260px; }
+  .footer-col h4 {
+    font-size: 16px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #2E3532;
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #c5c0b9;
+  }
+  .footer-col p, .footer-col li {
     font-size: 15px;
-    border-top: 1px solid #1a2a3e;
-    margin-top: 40px;
+    color: #4a4a44;
+    line-height: 1.8;
+    margin-bottom: 6px;
+  }
+  .footer-col ul { list-style: none; padding: 0; }
+  .footer-col ul li a {
+    color: #4a4a44;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-col ul li a:hover { color: #2E3532; }
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .footer-brand span {
+    font-size: 22px;
+    font-weight: 800;
+    color: #2E3532;
+  }
+  .footer-bottom {
+    max-width: 1200px;
+    margin: 40px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid #c5c0b9;
+    text-align: center;
+    font-size: 13px;
+    color: #6a6a64;
   }
 
   /* ---------- RESPONSIVE ---------- */
@@ -187,6 +247,8 @@
     .nav-links { gap: 20px; }
     .section { padding: 40px 20px; }
     .spec-list { grid-template-columns: 1fr; }
+    .footer-inner { flex-direction: column; gap: 32px; }
+    .footer-col { min-width: 100%; }
   }
 </style>
 </head>
@@ -194,7 +256,19 @@
 
 <!-- NAVBAR -->
 <nav class="navbar">
-  <div class="logo">BuildPC</div>
+  <div class="logo">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="1" y="1" width="30" height="30" rx="4" stroke="#0f1a2e" stroke-width="2" fill="none"/>
+      <rect x="4" y="4" width="24" height="24" rx="2" fill="#0f1a2e" opacity="0.08"/>
+      <rect x="12" y="6" width="8" height="8" rx="1" stroke="#0f1a2e" stroke-width="1.5" fill="none"/>
+      <circle cx="16" cy="10" r="2" fill="#0f1a2e"/>
+      <rect x="4" y="18" width="7" height="8" rx="1" stroke="#0f1a2e" stroke-width="1.5" fill="none"/>
+      <rect x="21" y="18" width="7" height="8" rx="1" stroke="#0f1a2e" stroke-width="1.5" fill="none"/>
+      <rect x="14" y="18" width="4" height="2" rx="0.5" fill="#0f1a2e"/>
+      <rect x="4" y="15.5" width="24" height="1.5" rx="0.5" fill="#0f1a2e" opacity="0.4"/>
+    </svg>
+    BuildPC
+  </div>
   <ul class="nav-links">
     <li><a href="#gaming">High-End Gaming</a></li>
     <li><a href="#office">Office</a></li>
@@ -385,7 +459,45 @@
 
 <!-- FOOTER -->
 <footer class="footer">
-  BuildPC &mdash; Curated component lists. Prices are estimates and may vary.
+  <div class="footer-inner">
+
+    <div class="footer-col">
+      <div class="footer-brand">
+        <svg width="28" height="28" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="1" y="1" width="30" height="30" rx="4" stroke="#2E3532" stroke-width="2" fill="none"/>
+          <rect x="4" y="4" width="24" height="24" rx="2" fill="#2E3532" opacity="0.12"/>
+          <rect x="12" y="6" width="8" height="8" rx="1" stroke="#2E3532" stroke-width="1.5" fill="none"/>
+          <circle cx="16" cy="10" r="2" fill="#2E3532"/>
+          <rect x="4" y="18" width="7" height="8" rx="1" stroke="#2E3532" stroke-width="1.5" fill="none"/>
+          <rect x="21" y="18" width="7" height="8" rx="1" stroke="#2E3532" stroke-width="1.5" fill="none"/>
+          <rect x="14" y="18" width="4" height="2" rx="0.5" fill="#2E3532"/>
+          <rect x="4" y="15.5" width="24" height="1.5" rx="0.5" fill="#2E3532" opacity="0.4"/>
+        </svg>
+        <span>BuildPC</span>
+      </div>
+      <p>Founded in 2018 by a small team of hardware enthusiasts in Austin, Texas. What started as a hobby blog comparing GPU benchmarks has grown into a trusted resource for thousands of builders worldwide. We test every component ourselves before recommending it — no sponsorships, no bias, just honest performance data.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <p>512-555-0173</p>
+      <p>builds@buildpc.com</p>
+      <p>1201 Congress Ave, Suite 400<br>Austin, TX 78701</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#gaming">High-End Gaming</a></li>
+        <li><a href="#office">Office Builds</a></li>
+        <li><a href="#budget">Budget Builds</a></li>
+      </ul>
+    </div>
+
+  </div>
+  <div class="footer-bottom">
+    BuildPC LLC — All prices are estimates. Components subject to availability. We do not sell hardware directly.
+  </div>
 </footer>
 
 </body>
